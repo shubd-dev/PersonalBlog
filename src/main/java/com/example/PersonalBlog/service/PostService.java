@@ -43,6 +43,7 @@ public class PostService {
 
 
     public List<Post> getAllPosts() {
+        return null;
     }
 
     public Post getPostById(int postId) {
