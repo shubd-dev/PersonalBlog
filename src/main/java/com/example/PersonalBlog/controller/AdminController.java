@@ -1,14 +1,13 @@
 package com.example.PersonalBlog.controller;
 
 import com.example.PersonalBlog.service.PostService;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
-@EnableWebSecurity
 public class AdminController {
 
     private final PostService postService;
@@ -28,7 +27,10 @@ public class AdminController {
     }
 
     @GetMapping("/new")
-    public String newPost(Model model){
+    public String newPostForm(){
+        //show the form and
         return "new";
     }
+
+    @PostMapping("/new")
 }
