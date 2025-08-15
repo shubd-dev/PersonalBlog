@@ -32,5 +32,5 @@ public class AdminController {
         return "new";
     }
 
-    @PostMapping("/new")
+
 }
