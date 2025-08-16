@@ -1,11 +1,15 @@
 package com.example.PersonalBlog.controller;
 
+import com.example.PersonalBlog.model.Post;
 import com.example.PersonalBlog.service.PostService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import java.util.List;
 
 @Controller
 public class AdminController {
@@ -18,6 +22,8 @@ public class AdminController {
 
     @GetMapping("/admin")
     public String adminDashboard(Model model){
+        List<Post> allPosts = postService.getAllPosts();
+        model.addAttribute("posts", allPosts);
         return "admin";
     }
 
@@ -27,10 +33,15 @@ public class AdminController {
     }
 
     @GetMapping("/new")
-    public String newPostForm(){
-        //show the form and
+    public String newPostForm(Model model){
+        model.addAttribute("post", new Post());
         return "new";
     }
 
-
+    @PostMapping("/submitPost")
+    public String submitPost(@ModelAttribute Post post,Model model){
+        postService.savePostToFile(post);
+        model.addAttribute("message" ,"Post created successfully!");
+        return "message";
+    }
 }

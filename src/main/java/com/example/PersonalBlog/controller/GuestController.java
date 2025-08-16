@@ -21,7 +21,7 @@ public class GuestController {
     @GetMapping("/")
     public String homePage(Model model){
         List<Post> posts = postService.getAllPosts();
-        model.addAllAttributes(posts);
+        model.addAttribute("posts",posts);
         return "index";
     }
 

@@ -15,6 +15,10 @@ public class Post {
         this.date = LocalDateTime.now();
     }
 
+    public Post() {
+
+    }
+
     public String getId() {
         return id;
     }
