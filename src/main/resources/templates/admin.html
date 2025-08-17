@@ -3,77 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <title>Admin Dashboard</title>
-    <style>
-        body {
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          background: #f7f9fc;
-          color: #333;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          min-height: 100vh;
-          margin: 0;
-          padding: 20px;
-        }
-
-        .dashboard-container {
-          background: #fff;
-          padding: 32px 40px;
-          border-radius: 8px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-          max-width: 600px;
-          width: 100%;
-          margin-top: 60px;
-        }
-
-        h1 {
-          text-align: center;
-          color: #4a90e2;
-          font-size: 2rem;
-          margin-top: 0;
-        }
-
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          margin-top: 24px;
-        }
-
-        th, td {
-          text-align: left;
-          padding: 8px 12px;
-        }
-
-        th {
-          background-color: #4a90e2;
-          color: white;
-        }
-
-        tr:nth-child(even) {
-          background-color: #f2f2f2;
-        }
-
-        tr:hover {
-          background-color: #e8f0fe;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato&family=Roboto&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="dashboard-container">
+
+<div class="navbar">
+    <a href="/" class="logo">Personal Blog</a>
+    <div>
+        <a href="/admin">Admin</a>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="container">
     <h1>Admin Dashboard</h1>
-    <table>
+    <a href="/new" class="btn">New Post</a>
+    <table class="table">
         <thead>
         <tr>
             <th>ID</th>
             <th>Title</th>
-            <th>Content</th>
+            <th>Actions</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="post : ${posts}">
             <td th:text="${post.id}">1</td>
             <td th:text="${post.title}">Sample Title</td>
-            <td th:text="${post.content}">Sample Content</td>
+            <td>
+                <a th:href="@{/edit/{id}(id=${post.id})}" class="btn">Edit</a>
+                <a th:href="@{/delete/{id}(id=${post.id})}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this post?')">Delete</a>
+            </td>
         </tr>
         </tbody>
     </table>

@@ -3,7 +3,6 @@ package com.example.PersonalBlog.service;
 import com.example.PersonalBlog.model.Post;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
@@ -19,8 +18,7 @@ public class PostService {
     private final File jsonFile;
 
     public PostService(ObjectMapper objectMapper) {
-        this.objectMapper = new ObjectMapper();
-        this.objectMapper.registerModule(new JavaTimeModule());
+        this.objectMapper = objectMapper;
         this.jsonFile = new File("src/main/resources/static/posts.json");
         initialiseJsonFile();
     }
@@ -87,5 +85,36 @@ public class PostService {
                 })
                 .findFirst()
                 .orElse(null);
+    }
+
+    public void updatePost(Post updatedPost) {
+        List<Post> posts = getAllPosts();
+        for (int i = 0; i < posts.size(); i++) {
+            if (posts.get(i).getId().equals(updatedPost.getId())) {
+                posts.set(i, updatedPost);
+                break;
+            }
+        }
+        try {
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(jsonFile, posts);
+        } catch (IOException e) {
+            throw new RuntimeException("Error updating post in file", e);
+        }
+    }
+
+    public void deletePost(int postId) {
+        List<Post> posts = getAllPosts();
+        posts.removeIf(post -> {
+            try {
+                return Integer.parseInt(post.getId()) == postId;
+            } catch (NumberFormatException e) {
+                return false;
+            }
+        });
+        try {
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(jsonFile, posts);
+        } catch (IOException e) {
+            throw new RuntimeException("Error deleting post from file", e);
+        }
     }
 }

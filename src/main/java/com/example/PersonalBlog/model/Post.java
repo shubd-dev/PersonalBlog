@@ -12,7 +12,11 @@ public class Post {
         this.id = id;
         this.title = title;
         this.content = content;
-        this.date = LocalDateTime.now();
+        if (date == null) {
+            this.date = LocalDateTime.now();
+        } else {
+            this.date = date;
+        }
     }
 
     public Post() {

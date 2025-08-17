@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Responsive meta tag -->
+    <title th:text="${post.title}"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato&family=Roboto&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/" class="logo">Personal Blog</a>
+    <a href="/admin">Admin</a>
+</div>
+
+<div class="container">
+    <h1 class="post-title" th:text="${post.title}"></h1>
+    <div class="post-meta">
+        <span th:text="${#temporals.format(post.date, 'dd MMMM yyyy')}"></span>
+    </div>
+    <div class="post-content" th:utext="${post.content}">
+    </div>
+</div>
+
+</body>
+</html>

@@ -29,7 +29,23 @@ public class AdminController {
 
     @GetMapping("/edit/{editId}")
     public String editPost(@PathVariable int editId, Model model){
+        Post post = postService.getPostById(editId);
+        model.addAttribute("post", post);
         return "edit";
+    }
+
+    @PostMapping("/updatePost")
+    public String updatePost(@ModelAttribute Post post, Model model) {
+        postService.updatePost(post);
+        model.addAttribute("message", "Post updated successfully!");
+        return "message";
+    }
+
+    @GetMapping("/delete/{deleteId}")
+    public String deletePost(@PathVariable int deleteId, Model model) {
+        postService.deletePost(deleteId);
+        model.addAttribute("message", "Post deleted successfully!");
+        return "message";
     }
 
     @GetMapping("/new")

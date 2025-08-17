@@ -25,9 +25,15 @@ public class GuestController {
         return "index";
     }
 
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+
     @GetMapping("/posts/{postId}")
     public String articlePage(@PathVariable int postId, Model model){
         Post post = postService.getPostById(postId);
+        model.addAttribute("post", post);
         return "post";
     }
 

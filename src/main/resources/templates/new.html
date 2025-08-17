@@ -1,101 +1,31 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8">
     <title>New Post</title>
-    <style>
-        body {
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          background: #f7f9fc;
-          color: #333;
-          display: flex;
-          justify-content: center;
-          align-items: start;
-          min-height: 100vh;
-          margin: 0;
-          padding: 20px;
-        }
-
-        form {
-          background: #fff;
-          padding: 24px 32px;
-          border-radius: 8px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-          max-width: 400px;
-          width: 100%;
-        }
-
-        h1 {
-          font-weight: 600;
-          margin-bottom: 20px;
-          font-size: 1.8rem;
-          color: #222;
-          text-align: center;
-        }
-
-        label {
-          display: block;
-          font-weight: 600;
-          margin-bottom: 6px;
-          margin-top: 16px;
-          color: #555;
-          font-size: 0.9rem;
-        }
-
-        input[type="text"],
-        textarea {
-          width: 100%;
-          padding: 10px 14px;
-          border: 1.5px solid #ccc;
-          border-radius: 6px;
-          font-size: 1rem;
-          transition: border-color 0.3s ease;
-          box-sizing: border-box;
-          font-family: inherit;
-          margin-top: 16px;
-        }
-
-        input[type="text"]:focus,
-        textarea:focus {
-          border-color: #4a90e2;
-          outline: none;
-        }
-
-        textarea {
-          resize: vertical;
-          min-height: 100px;
-        }
-
-        input[type="submit"] {
-          margin-top: 24px;
-          width: 100%;
-          padding: 12px;
-          border: none;
-          border-radius: 6px;
-          background: #4a90e2;
-          color: white;
-          font-weight: 700;
-          font-size: 1rem;
-          cursor: pointer;
-          transition: background-color 0.3s ease;
-        }
-
-        input[type="submit"]:hover {
-          background: #357ABD;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato&family=Roboto&display=swap" rel="stylesheet">
 </head>
 <body>
-<form th:action="@{/submitPost}" th:object="${post}" method="post">
-    <h1>New Article</h1>
 
-    <label for="title">Title</label>
-    <input type="text" th:field="*{title}" id="title" placeholder="Article title" required />
+<div class="navbar">
+    <a href="/" class="logo">Personal Blog</a>
+    <a href="/admin">Admin</a>
+</div>
 
-    <label for="content">Content</label>
-    <textarea th:field="*{content}" id="content" placeholder="Enter content" rows="6" required></textarea>
+<div class="container">
+    <h1>New Post</h1>
+    <form th:action="@{/submitPost}" th:object="${post}" method="post">
+        <input type="text" th:field="*{title}" class="form-control" placeholder="Title" required />
+        <textarea th:field="*{content}" class="form-control" placeholder="Content" rows="10" required></textarea>
+        <button type="submit" class="btn">Submit</button>
+        <a href="/admin" class="btn">Cancel</a>
+    </form>
+</div>
 
-    <input type="submit" value="Submit" />
-</form>
 </body>
 </html>
+
+
